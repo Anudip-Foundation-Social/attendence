@@ -147,11 +147,17 @@ class UserController extends Controller
                     //dd($details_from_cmis);
                     if(sizeof($details_from_cmis)>0){
                          DB::table('users')->where('username', $request->username)->update(['password' => $details_from_cmis[0]->password]);
-                         $user = Auth::user(); 
-        
-                        $success =  $user->createToken('MyApp')->plainTextToken; 
-                    
-                        return Response(['token' => $success,'status'=>1,'id'=>Auth::user()->id],200);
+                         if(Auth::attempt($request->all())){
+
+                                $user = Auth::user(); 
+                        
+                                $success =  $user->createToken('MyApp')->plainTextToken; 
+                            
+                                return Response(['token' => $success,'status'=>1,'id'=>Auth::user()->id],200);
+                                //return $this->sendResponse(['token' => $success,'status'=>1], 'Login Success');
+                        }else{
+                          return response(['status'=>0,'message' => "Incorrect Id or Password"], 400);
+                        }
                     }else{
                         return response(['status'=>0,'message' => "Incorrect Id or Password"], 400);
                     }
