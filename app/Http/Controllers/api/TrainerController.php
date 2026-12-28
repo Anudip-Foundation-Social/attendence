@@ -179,7 +179,8 @@ class TrainerController extends Controller
             $postParameter = ['user_id' => $request->user_id,'atten_date' => $request->attend_date,'punch_in'=>$time,'lat'=>$request->lat,'long'=>$request->long,'member_id'=>$request->member_id,'member_code'=>$request->member_code,'status'=>2,'transfer_status'=>1,'bulk_type'=>0,'atten_type'=>$attn_type,'member_type'=>$member_type,'punch_in_place'=>$request->location,'reason'=>$request->reason,'center_id'=>$request->center_id,'photo'=>$input['file'],'batch_id'=>$request->batch_id,'batch_code'=>$request->batch_code,'created_by'=>0,'app_version'=>$request->app_version];
             if(sizeof($details)>0){
                 //dd($details[0]->id);
-                $curlHandle = curl_init('https://cmis4api.anudip.org/public/api/insertFromAttenApp');
+                //$curlHandle = curl_init('https://cmis4api.anudip.org/public/api/insertFromAttenApp');
+                $curlHandle = curl_init('https://cmis5api.anudip.org/attendance/insert-from-atten-app');
                 curl_setopt($curlHandle, CURLOPT_POSTFIELDS, $postParameter);
                 curl_setopt($curlHandle, CURLOPT_RETURNTRANSFER, true);
                 $curlResponse = curl_exec($curlHandle);
@@ -195,7 +196,8 @@ class TrainerController extends Controller
             }
             //code for update end
             
-            $curlHandle = curl_init('https://cmis4api.anudip.org/public/api/insertFromAttenApp');
+            //$curlHandle = curl_init('https://cmis4api.anudip.org/public/api/insertFromAttenApp');
+            $curlHandle = curl_init('https://cmis5api.anudip.org/attendance/insert-from-atten-app');
             curl_setopt($curlHandle, CURLOPT_POSTFIELDS, $postParameter);
             curl_setopt($curlHandle, CURLOPT_RETURNTRANSFER, true);
             $curlResponse = curl_exec($curlHandle);
@@ -742,7 +744,9 @@ class TrainerController extends Controller
             $postParameter = ['user_id' => $request->user_id,'atten_date' => $request->attend_date,'punch_in'=>$time,'lat'=>$request->lat,'long'=>$request->long,'member_id'=>$request->member_id,'member_code'=>$request->member_code,'status'=>2,'transfer_status'=>1,'atten_type'=>$attn_type,'member_type'=>$member_type,'punch_in_place'=>$request->location,'reason'=>$request->reason,'center_id'=>$request->center_id,'photo'=>$input['file'],'batch_id'=>$request->batch_id,'batch_code'=>$request->batch_code,'app_version'=>$request->app_version];
             if(sizeof($details)>0){
                 //dd($details[0]->id);
-                $curlHandle = curl_init('https://cmis4api.anudip.org/public/api/insertFromAttenApp');
+                //$curlHandle = curl_init('https://cmis4api.anudip.org/public/api/insertFromAttenApp');
+                
+                $curlHandle = curl_init('https://cmis5api.anudip.org/attendance/insert-from-atten-app');
                 curl_setopt($curlHandle, CURLOPT_POSTFIELDS, $postParameter);
                 curl_setopt($curlHandle, CURLOPT_RETURNTRANSFER, true);
                 $curlResponse = curl_exec($curlHandle);
@@ -758,7 +762,8 @@ class TrainerController extends Controller
             }
             //code for update end
             
-            $curlHandle = curl_init('https://cmis4api.anudip.org/public/api/insertFromAttenApp');
+           // $curlHandle = curl_init('https://cmis4api.anudip.org/public/api/insertFromAttenApp');
+            $curlHandle = curl_init('https://cmis5api.anudip.org/attendance/insert-from-atten-app');
             curl_setopt($curlHandle, CURLOPT_POSTFIELDS, $postParameter);
             curl_setopt($curlHandle, CURLOPT_RETURNTRANSFER, true);
             $curlResponse = curl_exec($curlHandle);
